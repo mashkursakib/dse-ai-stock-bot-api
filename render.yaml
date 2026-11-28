@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: dse-ai-stock-bot-api
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        value: "DSE AI Stock Bot <digest@masconsultancy.org>"
+      - key: APP_BASE_URL
+        value: https://trading.masconsultancy.org
+      - key: API_BASE_URL
+        value: https://dse-ai-stock-bot-api.onrender.com
+      - key: CRON_SECRET
+        sync: false
+      - key: ADMIN_SECRET
+        sync: false
+      - key: WHATSAPP_ENABLED
+        value: "false"
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_TEMPLATE_NAME
+        sync: false
+      - key: BKASH_NUMBER
+        sync: false
